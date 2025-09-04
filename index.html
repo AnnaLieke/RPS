@@ -18,25 +18,38 @@
             } else {
                 choice = "scissors"
             }
-            console.log(`The computer chose ${choice}!`)
             return choice;
         }
         
+        // Get the human input for the game
         function getHumanChoice(){
             return toLowerCase(window.prompt('what is your choice?'));
         }
         
+        // Store the choices for further use
         const comChoice = getComputerChoice()
         const humanChoice = getHumanChoice()
 
-       let computerScore = 0
-       let humanScore = 0
+        // Keeping the score
+        let computerScore = 0
+        let humanScore = 0
 
-       function gameRound(comChoice, humanChoice){
+        // Playing a round
+
+        function gameRound(comChoice, humanChoice){
         if (comChoice === humanChoice){
-            return "It's a draw!"
-        } else if 
+            return "It's a draw!";
+        } else if (comChoice === 'paper' && humanChoice === 'rock' || comChoice === 'rock' && humanChoice === 'scissors' || comChoice === 'scissors' && humanChoice === 'paper' ){
+            computerScore = + 1
+            return "Computer wins!"
+        } else {
+            humanScore = + 1
+            return "Player wins!"
+        }
        }
+
+       // Printing the result
+       console.log(gameRound());
 
     </script>
     
