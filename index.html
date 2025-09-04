@@ -25,34 +25,39 @@
         function getHumanChoice(){
             return window.prompt('what is your choice?');
         }
-        
-        // Store the choices for further use
-        const comChoice = getComputerChoice()
-        const humanChoice = getHumanChoice().toLowerCase();
 
         // Keeping the score
-        let computerScore = 0
-        let humanScore = 0
+            let computerScore = 0
+            let humanScore = 0
 
-        // Playing a round
+       // Play the game 5 times
+       function playGame(){
+        let i = 0
+        while (i < 5){
 
-        function gameRound(){
+            // Store the choices for further use
+            const comChoice = getComputerChoice()
+            const humanChoice = getHumanChoice().toLowerCase();
+       
+            //Playing one round
+            function gameRound(){
         if (comChoice === humanChoice){
             return "It's a draw!";
         } else if (comChoice === 'paper' && humanChoice === 'rock' || comChoice === 'rock' && humanChoice === 'scissors' || comChoice === 'scissors' && humanChoice === 'paper' ){
-            computerScore = + 1
-            return "Computer wins!"
+            return computerScore++
         } else {
-            humanScore = + 1
-            return "Player wins!"
+            return humanScore++
+        }
+       }
+            console.log(`The Computer chose: ${comChoice}! ` + `The player chose: ${humanChoice}! ` + gameRound());
+            console.log(`The current score:`)       
+            console.log(`Computer: ${computerScore}`)       
+            console.log(`Player: ${humanScore}`)
+        i ++ 
         }
        }
 
-       // Printing the result
-       console.log(`The Computer chose: ${comChoice}! ` + `The player chose: ${humanChoice}! ` + gameRound());
-       console.log(`The current score:`)
-       console.log(`Computer: ${computerScore}`)
-       console.log(`Computer: ${humanScore}`)
+       playGame()
     </script>
     
 </body>
