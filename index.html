@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Get the computer input for the game
+        function getComputerChoice(){
+            let randomNumber = Math.floor(Math.random() * 3)
+            let choice = 'error'
+            if (randomNumber === 0){
+                choice = "rock"
+            } else if (randomNumber === 1){
+                choice = "paper"
+            } else {
+                choice = "scissors"
+            }
+            console.log(`The computer chose ${choice}!`)
+            return choice;
+        }
+        
+        function getHumanChoice(){
+            return toLowerCase(window.prompt('what is your choice?'));
+        }
+        
+        const comChoice = getComputerChoice()
+        const humanChoice = getHumanChoice()
+
+       let computerScore = 0
+       let humanScore = 0
+
+       function gameRound(comChoice, humanChoice){
+        if (comChoice === humanChoice){
+            return "It's a draw!"
+        } else if 
+       }
+
+    </script>
+    
+</body>
+</html>
